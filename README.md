@@ -2,6 +2,8 @@
 
 RepoReady checks a public GitHub repo before you share it. Paste a link and get a score out of 100, with a list of what to fix.
 
+**Live demo:** https://repo-ready.onrender.com (the first load can take about a minute, because the free server sleeps when idle)
+
 ![RepoReady report page](docs/screenshots/report.png)
 
 ## The problem
