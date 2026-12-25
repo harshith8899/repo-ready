@@ -2,7 +2,7 @@ import { ScanForm } from '../components/ScanForm.jsx';
 
 const AREAS = [
   ['README', 30, 'Install steps, how to run it, a screenshot'],
-  ['Safety', 20, 'No committed .env file, a .gitignore'],
+  ['Safety', 20, 'No committed .env or private key files, a .gitignore'],
   ['Tests', 20, 'Test files and a test command'],
   ['Setup', 15, 'Dependencies, a lock file, a .env.example'],
   ['Project basics', 15, 'License, description, commit history'],
