@@ -11,7 +11,9 @@ Developers share repos for jobs, assignments and open source. Reviewers often fi
 ## Features
 
 - **Scan** any public GitHub repo by pasting its link.
-- **Report** with a score, 14 pass or fail checks, and fixes sorted by points.
+- **Report** with a score, 15 pass or fail checks, and fixes sorted by points.
+- **Rescan** a repo in one click after fixing something.
+- **Score trend** chart showing the last 20 scans of a repo.
 - **Copy as Markdown**, to paste a report into a GitHub issue.
 - **History** of past scans, with search, pages and delete.
 - **Compare** two scans of the same repo to see what was fixed and what got worse.
@@ -22,7 +24,7 @@ Developers share repos for jobs, assignments and open source. Reviewers often fi
 | Area | Checks | Points |
 |---|---|---|
 | README | Exists (10), install steps (8), how to run (6), screenshot (6) | 30 |
-| Safety | No committed `.env` (15), `.gitignore` (5) | 20 |
+| Safety | No committed `.env` (10), no private key files (5), `.gitignore` (5) | 20 |
 | Tests | Test files (12), test command (8) | 20 |
 | Setup | `.env.example` (5), dependency file (5), lock file (5) | 15 |
 | Project basics | License (5), description (5), at least 5 commits (5) | 15 |
@@ -76,6 +78,7 @@ The GitHub service collects all the data first. The rules only read that data, s
 | `POST` | `/api/scans` | Scan a repo. Body: `{ "repoUrl": "https://github.com/user/project" }` |
 | `GET` | `/api/scans?search=&page=` | List scans, 10 per page |
 | `GET` | `/api/scans/:id` | Get one report |
+| `GET` | `/api/scans/:id/trend` | Get the last 20 scores of the same repo |
 | `DELETE` | `/api/scans/:id` | Delete one report |
 | `GET` | `/api/scans/compare?first=&second=` | Compare two scans of the same repo |
 
@@ -157,6 +160,7 @@ I used the **Code0** VS Code extension for the four tasks below: understanding t
 - It checks that good practices are present, not that the code is good. One weak test still earns the test file points.
 - README checks look for common English headings and commands, so unusual wording can be missed.
 - Some test setups are missed, such as pytest configured only in `pyproject.toml`, and Ruby projects.
+- Key files are found by name only, so a public certificate named `.pem` is flagged and a renamed key is missed.
 - It checks the current files only. A `.env` file deleted in a later commit is not found.
 - There is no login, so everyone using the same server shares one history.
 - A scan makes 4 to 7 GitHub calls. Without a token, that allows roughly 8 to 15 scans an hour.
