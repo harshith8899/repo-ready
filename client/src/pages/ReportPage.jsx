@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { getScan } from '../api/scans.js';
 import { CheckTable } from '../components/CheckTable.jsx';
+import { CopyReportButton } from '../components/CopyReportButton.jsx';
 import { FixList } from '../components/FixList.jsx';
 import { ErrorMessage, Loading } from '../components/Message.jsx';
 import { ScoreSummary } from '../components/ScoreSummary.jsx';
@@ -34,7 +35,10 @@ export function ReportPage() {
         </p>
       )}
       <section>
-        <h2>What to fix</h2>
+        <div className="section-head">
+          <h2>What to fix</h2>
+          <CopyReportButton scan={scan} />
+        </div>
         <FixList results={scan.results} />
       </section>
       <section>

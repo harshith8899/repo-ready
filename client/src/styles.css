@@ -87,6 +87,9 @@ button.quiet:hover:not(:disabled) { background: #edf1ee; }
 .areas dt { font-weight: 600; }
 
 .report-head { display: flex; gap: 2rem; justify-content: space-between; align-items: flex-start; }
+.section-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+.section-head h2 { margin-bottom: 0; }
+.section-head .error { flex-basis: 100%; margin: 0; }
 .score { min-width: 210px; padding: 1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 .score p { margin: 0; }
 .score-number { font-size: 2.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
