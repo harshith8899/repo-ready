@@ -123,6 +123,8 @@ The tests use a fake GitHub and a temporary database, so they need no settings. 
 
 I used the **Code0** VS Code extension for the four tasks below: understanding the code, writing tests, finding bugs and building a feature. I checked its suggestions before committing them, and corrected the ones that were wrong. I also used Claude as a pair programmer, including for the first version of the app and for testing.
 
+**[See how Code0 helped, with screenshots](docs/code0.md)**: the problem, the solution and the result for each task.
+
 ### 1. Understanding the scan flow
 
 - **How Code0 helped:** It traced a scan from the React form through the API, GitHub service and scoring rules to MongoDB and the report page.
@@ -149,6 +151,7 @@ I used the **Code0** VS Code extension for the four tasks below: understanding t
 
 ## Documentation
 
+- [How Code0 helped](docs/code0.md): each task explained, with screenshots
 - [Architecture](docs/architecture.md): how a scan works, the layers and the design decisions
 - [Development log](docs/development-log.md): AI-assisted tasks, bugs, fixes and lessons
 
