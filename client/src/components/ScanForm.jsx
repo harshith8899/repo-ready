@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createScan } from '../api/scans.js';
-import { ErrorMessage } from './Message.jsx';
+import { ErrorMessage, Loading } from './Message.jsx';
 
 export function ScanForm() {
   const [repoUrl, setRepoUrl] = useState('');
@@ -43,6 +43,7 @@ export function ScanForm() {
           {scanning ? 'Scanning…' : 'Scan repo'}
         </button>
       </div>
+      {scanning && <Loading>Reading the repo from GitHub. This takes a few seconds.</Loading>}
       <ErrorMessage>{error}</ErrorMessage>
     </form>
   );

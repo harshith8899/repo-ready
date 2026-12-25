@@ -56,10 +56,9 @@ export function ComparePage() {
       <div className="compare-scores">
         {[before, after].map((scan, index) => (
           <div key={scan._id}>
-            <p className="muted">
-              {index === 0 ? 'Before' : 'After'} · {formatDate(scan.createdAt)}
-            </p>
-            <ScoreSummary score={scan.score} />
+            <h2>{index === 0 ? 'Before' : 'After'}</h2>
+            <p className="muted">{formatDate(scan.createdAt)}</p>
+            <ScoreSummary scan={scan} />
             <Link to={`/reports/${scan._id}`}>Open report</Link>
           </div>
         ))}

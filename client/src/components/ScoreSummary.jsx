@@ -1,16 +1,17 @@
 import { scoreLevel } from '../utils/format.js';
+import { PointsMap } from './PointsMap.jsx';
 
-export function ScoreSummary({ score }) {
-  const { tone, text } = scoreLevel(score);
+export function ScoreSummary({ scan }) {
+  const { tone, text } = scoreLevel(scan.score);
   return (
-    <div className={`score ${tone}`}>
-      <p className="score-number">
-        {score}<span>/100</span>
-      </p>
-      <div className="score-bar" aria-hidden="true">
-        <div style={{ width: `${score}%` }} />
+    <div className="score">
+      <div>
+        <p className="score-number">
+          {scan.score}<span>/100</span>
+        </p>
+        <p className={`tag ${tone}`}>{text}</p>
       </div>
-      <p className="score-text">{text}</p>
+      <PointsMap results={scan.results} />
     </div>
   );
 }

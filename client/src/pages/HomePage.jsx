@@ -1,11 +1,11 @@
 import { ScanForm } from '../components/ScanForm.jsx';
 
 const AREAS = [
-  ['README', 30, 'install steps, how to run it, a screenshot'],
-  ['Safety', 20, 'no committed .env file, a .gitignore'],
-  ['Tests', 20, 'test files and a test command'],
-  ['Setup', 15, 'dependencies, a lock file, a .env.example'],
-  ['Project basics', 15, 'license, description, commit history'],
+  ['README', 30, 'Install steps, how to run it, a screenshot'],
+  ['Safety', 20, 'No committed .env file, a .gitignore'],
+  ['Tests', 20, 'Test files and a test command'],
+  ['Setup', 15, 'Dependencies, a lock file, a .env.example'],
+  ['Project basics', 15, 'License, description, commit history'],
 ];
 
 export function HomePage() {
@@ -20,16 +20,21 @@ export function HomePage() {
         <ScanForm />
       </section>
       <section>
-        <h2>What gets checked</h2>
-        <dl className="areas">
+        <h2>Where the 100 points come from</h2>
+        <ul className="areas">
           {AREAS.map(([name, points, details]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>{details}</dd>
-              <dd className="points">{points} pts</dd>
-            </div>
+            <li key={name}>
+              <strong>{name}</strong>
+              <span className="points">{points} pts</span>
+              <span className="map-cells" aria-hidden="true">
+                {Array.from({ length: points }, (_, index) => (
+                  <span key={index} className="cell" />
+                ))}
+              </span>
+              <span className="muted">{details}</span>
+            </li>
           ))}
-        </dl>
+        </ul>
       </section>
     </>
   );

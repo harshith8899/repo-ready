@@ -17,17 +17,13 @@ export function ReportPage() {
 
   return (
     <>
-      <div className="report-head">
-        <div>
-          <h1>{scan.repoFullName}</h1>
-          {scan.description && <p>{scan.description}</p>}
-          <p className="muted">
-            Scanned {formatDate(scan.createdAt)} ·{' '}
-            <a href={scan.repoUrl} target="_blank" rel="noreferrer">Open on GitHub</a>
-          </p>
-        </div>
-        <ScoreSummary score={scan.score} />
-      </div>
+      <h1>{scan.repoFullName}</h1>
+      {scan.description && <p>{scan.description}</p>}
+      <p className="report-meta">
+        <span>Scanned {formatDate(scan.createdAt)}</span>
+        <a href={scan.repoUrl} target="_blank" rel="noreferrer">Open on GitHub</a>
+      </p>
+      <ScoreSummary scan={scan} />
       {scan.fileListIncomplete && (
         <p className="notice">
           This repo is very large, so GitHub sent only part of its file list.
