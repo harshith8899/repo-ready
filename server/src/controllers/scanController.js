@@ -19,6 +19,10 @@ export async function getOne(req, res) {
   res.json(await scanService.getScan(req.params.id));
 }
 
+export async function trend(req, res) {
+  res.json(await scanService.getTrend(req.params.id));
+}
+
 export async function remove(req, res) {
   await scanService.deleteScan(req.params.id);
   res.status(204).end();

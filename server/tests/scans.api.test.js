@@ -37,7 +37,7 @@ describe('POST /api/scans', () => {
     expect(response.status).toBe(201);
     // README 10 + install 8 + safety 20 + test command 8 + package.json 5 + description 5
     expect(response.body).toMatchObject({ repoFullName: 'demo/app', score: 56 });
-    expect(response.body.results).toHaveLength(14);
+    expect(response.body.results).toHaveLength(15);
 
     const saved = await Scan.findById(response.body._id);
     expect(saved.score).toBe(56);
@@ -122,6 +122,37 @@ describe('one report', () => {
 
   it('rejects an invalid ID', async () => {
     expect((await request(app).get('/api/scans/123')).status).toBe(400);
+  });
+});
+
+describe('GET /api/scans/:id/trend', () => {
+  const save = (repoFullName, score, day) =>
+    Scan.create({
+      repoFullName, score, repoUrl: REPO_URL, results: [], createdAt: new Date(2026, 0, day),
+    });
+
+  it('returns the scores of the same repo, oldest first', async () => {
+    const newest = await save('demo/app', 80, 3);
+    await save('demo/app', 40, 1);
+    await save('demo/other', 99, 2);
+    const { status, body } = await request(app).get(`/api/scans/${newest.id}/trend`);
+    expect(status).toBe(200);
+    expect(body.map((item) => item.score)).toEqual([40, 80]);
+    expect(body[0]).not.toHaveProperty('results');
+  });
+
+  it('keeps only the newest 20 scans', async () => {
+    for (let day = 1; day <= 22; day += 1) await save('demo/app', day, day);
+    const { id } = await Scan.findOne();
+    const { body } = await request(app).get(`/api/scans/${id}/trend`);
+    expect(body).toHaveLength(20);
+    expect(body[0].score).toBe(3);
+    expect(body[19].score).toBe(22);
+  });
+
+  it('rejects unknown and invalid IDs', async () => {
+    expect((await request(app).get(`/api/scans/${MISSING_ID}/trend`)).status).toBe(404);
+    expect((await request(app).get('/api/scans/123/trend')).status).toBe(400);
   });
 });
 
