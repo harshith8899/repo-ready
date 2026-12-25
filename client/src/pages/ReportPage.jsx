@@ -4,7 +4,9 @@ import { CheckTable } from '../components/CheckTable.jsx';
 import { CopyReportButton } from '../components/CopyReportButton.jsx';
 import { FixList } from '../components/FixList.jsx';
 import { ErrorMessage, Loading } from '../components/Message.jsx';
+import { RescanButton } from '../components/RescanButton.jsx';
 import { ScoreSummary } from '../components/ScoreSummary.jsx';
+import { ScoreTrend } from '../components/ScoreTrend.jsx';
 import { formatDate } from '../utils/format.js';
 import { useLoad } from '../utils/useLoad.js';
 
@@ -17,7 +19,10 @@ export function ReportPage() {
 
   return (
     <>
-      <h1>{scan.repoFullName}</h1>
+      <div className="section-head">
+        <h1>{scan.repoFullName}</h1>
+        <RescanButton repoUrl={scan.repoUrl} />
+      </div>
       {scan.description && <p>{scan.description}</p>}
       <p className="report-meta">
         <span>Scanned {formatDate(scan.createdAt)}</span>
@@ -37,6 +42,7 @@ export function ReportPage() {
         </div>
         <FixList results={scan.results} />
       </section>
+      <ScoreTrend scanId={scan._id} />
       <section>
         <h2>All checks</h2>
         <CheckTable results={scan.results} />

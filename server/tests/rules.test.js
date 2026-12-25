@@ -32,7 +32,7 @@ describe('scoring', () => {
     expect(score).toBe(100);
   });
 
-  it('gives an empty project only the points for not leaking a .env file', () => {
+  it('gives an empty project only the points for not leaking secrets', () => {
     expect(scoreRepo(emptySnapshot).score).toBe(15);
   });
 });
@@ -51,6 +51,17 @@ describe('rules', () => {
     ['template.env', true],
   ])('no-env-file: %s -> %s', (path, expected) => {
     expect(passes('no-env-file', { paths: [path] })).toBe(expected);
+  });
+
+  it.each([
+    ['id_rsa', false],
+    ['deploy/server.pem', false],
+    ['certs/private.key', false],
+    ['id_rsa.pub', true],
+    ['src/keyboard.js', true],
+    ['tests/fixtures/dummy.pem', true],
+  ])('no-key-files: %s -> %s', (path, expected) => {
+    expect(passes('no-key-files', { paths: [path] })).toBe(expected);
   });
 
   it.each([

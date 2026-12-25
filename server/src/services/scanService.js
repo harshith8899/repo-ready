@@ -6,6 +6,7 @@ import { parseRepoUrl } from '../utils/parseRepoUrl.js';
 import { fetchRepoSnapshot } from './githubService.js';
 
 const PAGE_SIZE = 10;
+const TREND_LENGTH = 20;
 
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -46,6 +47,16 @@ export async function getScan(id) {
   const scan = await Scan.findById(id);
   if (!scan) throw new AppError(404, 'Report not found.');
   return scan;
+}
+
+// Finds the newest scans of the same repo, then returns them oldest first.
+export async function getTrend(id) {
+  const { repoFullName } = await getScan(id);
+  const newestFirst = await Scan.find({ repoFullName })
+    .select('score createdAt')
+    .sort({ createdAt: -1, _id: -1 })
+    .limit(TREND_LENGTH);
+  return newestFirst.reverse();
 }
 
 export async function deleteScan(id) {

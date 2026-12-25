@@ -28,6 +28,9 @@ export const listScans = ({ search, page }, signal) =>
 export const getScan = (id, signal) =>
   request(`/${encodeURIComponent(id)}`, { signal });
 
+export const getTrend = (id, signal) =>
+  request(`/${encodeURIComponent(id)}/trend`, { signal });
+
 export const deleteScan = (id) =>
   request(`/${encodeURIComponent(id)}`, { method: 'DELETE' });
 
