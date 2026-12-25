@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# Secrets stay on this computer
+.env
+.env.*
+!.env.example
