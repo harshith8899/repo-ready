@@ -12,6 +12,7 @@ Developers share repos for jobs, assignments and open source. Reviewers often fi
 
 - **Scan** any public GitHub repo by pasting its link.
 - **Report** with a score, 14 pass or fail checks, and fixes sorted by points.
+- **Copy as Markdown**, to paste a report into a GitHub issue.
 - **History** of past scans, with search, pages and delete.
 - **Compare** two scans of the same repo to see what was fixed and what got worse.
 - **Clear errors** for bad links, private, missing or empty repos, GitHub's request limit and timeouts.
@@ -52,7 +53,7 @@ client/src
   api/          calls to the Express API
   components/   reusable parts of the page
   pages/        Home, Report, History, Compare
-  utils/        date and score formatting, data loading hook
+  utils/        formatting, Markdown export, data loading hook
 server/src
   config/       settings and database connection
   routes/       which URL runs which controller
@@ -120,12 +121,37 @@ The tests use a fake GitHub and a temporary database, so they need no settings. 
 
 ## AI development experience
 
-<!-- TODO: write this after doing the Code0 tasks. Describe only what really happened. -->
+I used two AI tools. **Claude** helped me choose the idea and wrote the first version of the app and its tests. I then used the **Code0** VS Code extension for the four tasks below. Suggestions from Code0 were checked against the running code before I committed them, with Claude helping to test them.
+
+### 1. Understanding the scan flow
+
+- **How Code0 helped:** It traced a scan from the React form through the API, GitHub service and scoring rules to MongoDB and the report page.
+- **What was verified:** Its answer was compared with the code. The order and the error handling were right. It missed the Vite proxy and `app.js`, and it guessed a reason for the private repo message that the code does not support.
+- **Outcome:** A map of the whole request before any code was changed.
+
+### 2. Writing tests for scan comparison
+
+- **How Code0 helped:** It planned and wrote 8 tests for `compareScans.js`. Its plan would not run at first because it could not find my local folder, so I continued in a new chat.
+- **What was verified:** Four deliberate bugs were added to a copy of the code. The tests caught three. The missed case was a new check that fails.
+- **Outcome:** I changed that test to cover the missed case and corrected a misleading test name.
+
+### 3. Finding and fixing bugs in the rules
+
+- **How Code0 helped:** It reported five cases that were scored wrongly, then fixed three and added 10 test cases.
+- **What was verified:** All five examples were run and were real bugs. Two suggested fixes would have caused new mistakes, such as flagging `example.env` as a secret file, so I gave Code0 corrected instructions.
+- **Outcome:** Files such as `backend.env` are now flagged, more run commands are recognised, and screenshots with "badge" in their name count.
+
+### 4. Building the Copy as Markdown button
+
+- **How Code0 helped:** It wrote the Markdown function and the button component, and added the button to the report page.
+- **What was verified:** The copied text, the "Copied" message and the error message were tested in a browser. On a phone-sized screen the error was squeezed into a narrow column.
+- **Outcome:** The layout was fixed with Claude's help, and the button works on both screen sizes.
 
 ## Known limitations
 
 - It checks that good practices are present, not that the code is good. One weak test still earns the test file points.
 - README checks look for common English headings and commands, so unusual wording can be missed.
+- Some test setups are missed, such as pytest configured only in `pyproject.toml`, and Ruby projects.
 - It checks the current files only. A `.env` file deleted in a later commit is not found.
 - There is no login, so everyone using the same server shares one history.
 - A scan makes 4 to 7 GitHub calls. Without a token, that allows roughly 8 to 15 scans an hour.
