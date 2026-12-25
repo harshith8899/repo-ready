@@ -1,7 +1,7 @@
 import { fileName, hasFileNamed } from './helpers.js';
 
-const ENV_FILE = /^\.env(\..+)?$/i;
-const ENV_TEMPLATE = /\.(example|sample|template|dist)$/i;
+const ENV_FILE = /^\.env(\..+)?$|\.env$/i;
+const ENV_TEMPLATE = /\.(example|sample|template|dist)$|^(example|sample|template)\.env$/i;
 
 const isSecretEnvFile = (path) => {
   const name = fileName(path);

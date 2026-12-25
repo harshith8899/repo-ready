@@ -1,12 +1,12 @@
 const INSTALL_HEADING = /^#{1,6}\s.*\b(install\w*|set-?\s?up|getting started)\b/im;
 const INSTALL_COMMAND = /\b(npm (i|install|ci)|yarn install|pnpm (i|install)|pip3? install)\b/i;
 const RUN_HEADING = /^#{1,6}\s.*\b(usage|run|running|start|quick ?start)\b/im;
-const RUN_COMMAND = /\b(npm (start|run \w+)|yarn (start|dev)|pnpm (start|dev)|python3? \S+\.py|docker compose up)\b/i;
+const RUN_COMMAND = /\b(npm (start|run \w+)|yarn (start|dev)|pnpm (start|dev)|python3? \S+\.py|docker compose up|docker-compose up|go run|cargo run)\b/i;
 
 // The {0,500} limits matter: without them, a README written to be awkward
 // could keep this pattern busy for minutes and freeze the server.
 const IMAGE = /!\[[^\]]{0,500}\]\(([^)\s]{1,500})|<img\b[^>]{0,500}?\bsrc=["']([^"']{1,500})/gi;
-const BADGE = /shields\.io|badge|codecov\.io|travis-ci/i;
+const BADGE = /shields\.io|codecov\.io|travis-ci|\/badge[.\/]/i;
 
 // Badges are images too, but they do not show what the project looks like.
 function hasScreenshot(readme) {

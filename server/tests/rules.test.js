@@ -44,6 +44,11 @@ describe('rules', () => {
     ['.env.production', false],
     ['.env.example', true],
     ['src/environment.js', true],
+    ['backend.env', false],
+    ['db.env', false],
+    ['example.env', true],
+    ['sample.env', true],
+    ['template.env', true],
   ])('no-env-file: %s -> %s', (path, expected) => {
     expect(passes('no-env-file', { paths: [path] })).toBe(expected);
   });
@@ -81,4 +86,21 @@ describe('rules', () => {
     expect(passes('readme-screenshot', { readme: badge })).toBe(false);
     expect(passes('readme-screenshot', { readme: `${badge}\n<img width="9" src="a.png">` })).toBe(true);
   });
+
+  it('does not count a GitHub Actions status badge as a screenshot', () => {
+    const badge = '![CI](https://github.com/user/repo/actions/workflows/ci.yml/badge.svg)';
+    expect(passes('readme-screenshot', { readme: badge })).toBe(false);
+  });
+
+  it('counts a real screenshot whose file name contains "badge" as a screenshot', () => {
+    const readme = '![Shows the new notification badge](docs/notification-badge.png)';
+    expect(passes('readme-screenshot', { readme })).toBe(true);
+  });
+
+  it.each(['go run ./cmd/app', 'cargo run --release', 'docker-compose up'])(
+    'readme-run: recognizes %s',
+    (command) => {
+      expect(passes('readme-run', { readme: `\`${command}\`` })).toBe(true);
+    },
+  );
 });
