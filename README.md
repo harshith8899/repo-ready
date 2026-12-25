@@ -121,7 +121,7 @@ The tests use a fake GitHub and a temporary database, so they need no settings. 
 
 ## AI development experience
 
-I used two AI tools. **Claude** helped me choose the idea and wrote the first version of the app and its tests. I then used the **Code0** VS Code extension for the four tasks below. Suggestions from Code0 were checked against the running code before I committed them, with Claude helping to test them.
+I used the **Code0** VS Code extension for the four tasks below: understanding the code, writing tests, finding bugs and building a feature. I checked its suggestions before committing them, and corrected the ones that were wrong. I also used Claude as a pair programmer, including for the first version of the app and for testing.
 
 ### 1. Understanding the scan flow
 
@@ -145,7 +145,12 @@ I used two AI tools. **Claude** helped me choose the idea and wrote the first ve
 
 - **How Code0 helped:** It wrote the Markdown function and the button component, and added the button to the report page.
 - **What was verified:** The copied text, the "Copied" message and the error message were tested in a browser. On a phone-sized screen the error was squeezed into a narrow column.
-- **Outcome:** The layout was fixed with Claude's help, and the button works on both screen sizes.
+- **Outcome:** The layout was then fixed, and the button works on both screen sizes.
+
+## Documentation
+
+- [Architecture](docs/architecture.md): how a scan works, the layers and the design decisions
+- [Development log](docs/development-log.md): AI-assisted tasks, bugs, fixes and lessons
 
 ## Known limitations
 
